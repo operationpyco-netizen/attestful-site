@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attestful — Pass Security Questionnaires in 24 Hours</title>
+  <meta name="description" content="We turn your vendor security questionnaires around in 24 hours. Review-ready answers, evidence-linked, risk-free. Built for small B2B teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #121a33;
+      --card: #141c36;
+      --text: #eef2ff;
+      --muted: #b8c2e0;
+      --accent: #7c9cff;
+      --accent2: #4ee6a5;
+      --danger: #ff8a8a;
+      --border: #26345f;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, sans-serif; background: linear-gradient(180deg, #0b1020 0%, #0f1630 100%); color: var(--text); line-height: 1.5; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 22px 0; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; display:flex; align-items:center; gap:10px; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), #9f7aea); display:inline-flex; align-items:center; justify-content:center; font-size: 18px; }
+    .nav .cta { background: transparent; border: 1px solid #3a4f8f; color: var(--text); padding: 10px 16px; border-radius: 10px; text-decoration:none; font-weight:600; }
+    .hero { padding: 56px 0 30px; display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .badge { display:inline-flex; gap:8px; align-items:center; background: rgba(78,230,165,0.12); color: #9cf0cc; border: 1px solid rgba(78,230,165,0.3); padding: 8px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.03em; }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+    .cta-row { display:flex; gap: 14px; align-items:center; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding: 16px 26px; border-radius: 12px; font-weight: 700; text-decoration:none; font-size: 1.05rem; border: none; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #08102a; box-shadow: 0 10px 30px rgba(124,156,255,0.25); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid #3a4f8f; }
+    .subnote { color: #9fb0dc; font-size: 0.95rem; }
+    .hero-card { background: linear-gradient(180deg, #18234a 0%, #121a36 100%); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .hero-card h3 { margin: 0 0 16px; font-size: 1.05rem; color: #dce6ff; }
+    .check { display:flex; gap: 12px; margin: 14px 0; align-items:flex-start; color: #d7e2ff; }
+    .check .icon { width: 22px; height: 22px; border-radius: 6px; background: rgba(78,230,165,0.18); color: var(--accent2); display:flex; align-items:center; justify-content:center; font-weight: 800; flex: 0 0 22px; font-size: 13px; margin-top: 2px; }
+    .metrics { display:grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 28px 0 10px; }
+    .metric { padding: 18px 10px 0; border-top: 1px solid #2a3a6a; }
+    .metric .num { font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .metric .lbl { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    section { padding: 56px 0; }
+    .section-title { font-size: 2rem; margin: 0 0 12px; letter-spacing: -0.02em; text-align: center; }
+    .section-lead { color: var(--muted); text-align: center; max-width: 760px; margin: 0 auto 34px; font-size: 1.1rem; }
+    .pain { background: #0e1530; border-top: 1px solid #1d2a52; border-bottom: 1px solid #1d2a52; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .card p { margin:0; color: var(--muted); }
+    .pain .card .tag { display:inline-block; font-size: 0.8rem; font-weight: 700; color: #ffb0b0; background: rgba(255,138,138,0.1); padding: 6px 10px; border-radius: 999px; margin-bottom: 14px; }
+    .how-steps { display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { padding: 10px 10px; }
+    .step-num { width: 42px; height: 42px; border-radius: 12px; background: rgba(124,156,255,0.18); color: #b7caff; display:flex; align-items:center; justify-content:center; font-weight: 800; margin-bottom: 14px; font-size: 1.1rem; }
+    .step h3 { margin: 0 0 8px; }
+    .step p { color: var(--muted); margin:0; }
+    .compare { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .compare .card ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+    .compare .card li { margin: 10px 0; }
+    .yes h3 { color: #9cf0cc; }
+    .no h3 { color: #ffb7b7; }
+    .pricing { background: #0e1530; border-top: 1px solid #1d2a52; border-bottom: 1px solid #1d2a52; }
+    .price-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; position: relative; }
+    .price-card.featured { border-color: #6f93ff; box-shadow: 0 10px 40px rgba(124,156,255,0.18); }
+    .pill { position:absolute; top: -12px; left: 24px; background: var(--accent); color:#08102a; font-weight: 800; font-size: 0.78rem; padding: 6px 12px; border-radius: 999px; letter-spacing: 0.02em; }
+    .price-card h3 { margin: 0 0 6px; font-size: 1.3rem; }
+    .price-card .for { color: var(--muted); font-size: 0.95rem; min-height: 44px; }
+    .price { font-size: 2.4rem; font-weight: 800; margin: 16px 0 4px; }
+    .price span { font-size: 1rem; font-weight: 600; color: var(--muted); }
+    .price-card ul { list-style: none; padding: 0; margin: 20px 0 24px; }
+    .price-card li { padding: 9px 0; color: #d7e2ff; border-bottom: 1px solid #22305a; font-size: 0.96rem; }
+    .price-card li:last-child { border-bottom: none; }
+    .price-card .btn { width: 100%; }
+    .guarantee { margin-top: 26px; text-align: center; color: #cfe0ff; background: rgba(78,230,165,0.08); border: 1px solid rgba(78,230,165,0.25); padding: 16px 20px; border-radius: 12px; max-width: 900px; margin-left:auto; margin-right:auto; }
+    .faq { max-width: 860px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid #26345f; padding: 18px 0; }
+    .faq-item h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .faq-item p { margin:0; color: var(--muted); }
+    .cta-band { padding: 64px 0 80px; }
+    .cta-box { background: linear-gradient(135deg, #22306a 0%, #3a2d72 100%); border: 1px solid #4e5ea8; border-radius: 24px; padding: 44px 28px; text-align: center; }
+    .cta-box h2 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .cta-box p { color: #d7def7; max-width: 720px; margin: 0 auto 24px; font-size: 1.1rem; }
+    .cta-box .btn-primary { background: #9cf0cc; color: #082418; }
+    footer { padding: 28px 0 50px; color: #8ea0ce; font-size: 0.92rem; border-top: 1px solid #1d2a52; }
+    .foot { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .grid-3, .how-steps, .price-grid, .compare { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="logo"><span class="logo-mark">T</span> Attestful</div>
+      <a class="cta" href="#book">Get your questionnaire done</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="badge">Built for small B2B teams</div>
+        <h1>Pass vendor security reviews in 24 hours.</h1>
+        <p class="lead">A security questionnaire is blocking your deal? We turn it into a complete, review-ready response — using your real docs and policies. No $10k GRC tool. No security hire.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:hello@attestful.com?subject=Security%20Questionnaire%20Sprint&body=Hi%2C%20I%20have%20a%20security%20questionnaire%20I%20need%20help%20with.%0A%0ACompany%3A%20%0ADeal%20size%20%2F%20urgency%3A%20%0AQuestionnaire%20format%20(Excel%2FPDF%2Fportal)%3A%20%0A%0AThanks">Get my questionnaire done — $750</a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+        </div>
+        <div class="subnote">Review-ready in 24–48 hours. <strong>If it's not review-ready, you don't pay.</strong></div>
+        <div class="metrics">
+          <div class="metric"><div class="num">24h</div><div class="lbl">Typical turnaround</div></div>
+          <div class="metric"><div class="num">Review-ready</div><div class="lbl">Answers with evidence links</div></div>
+          <div class="metric"><div class="num">You approve</div><div class="lbl">Nothing sent without you</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>What you get back</h3>
+        <div class="check"><span class="icon">✓</span><span><strong>Completed questionnaire</strong> (Excel/PDF/portal-ready copy) filled end-to-end</span></div>
+        <div class="check"><span class="icon">✓</span><span><strong>Evidence links</strong> pointing to the policy/doc that supports each answer</span></div>
+        <div class="check"><span class="icon">✓</span><span><strong>Confidence flags</strong> so you know exactly what needs your input</span></div>
+        <div class="check"><span class="icon">✓</span><span><strong>A reusable knowledge base</strong> so the next questionnaire takes minutes, not days</span></div>
+        <div class="check"><span class="icon">✓</span><span><strong>Gap notes</strong> highlighting what's missing before your customer asks</span></div>
+      </div>
+    </header>
+  </div>
+
+  <section class="pain">
+    <div class="wrap">
+      <h2 class="section-title">The questionnaire shouldn't cost you the deal</h2>
+      <p class="section-lead">You built a great product. Then a 200-question security spreadsheet lands in your inbox — and the deal goes quiet.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">THE REAL COST</div>
+          <h3>Deals slip while you scramble</h3>
+          <p>Every day the form sits unanswered, your champion loses momentum and procurement moves on. The "quick questionnaire" turns into a week of back-and-forth.</p>
+        </div>
+        <div class="card">
+          <div class="tag">THE WRONG TOOLS</div>
+          <h3>Enterprise tools are overkill</h3>
+          <p>GRC platforms cost $10k–$30k/year and take months to set up. You don't need a compliance program — you need <em>this form</em> done today.</p>
+        </div>
+        <div class="card">
+          <div class="tag">THE RISK</div>
+          <h3>One wrong answer creates doubt</h3>
+          <p>Inconsistent or vague answers trigger follow-ups and security reviews. Buyers need clear, evidence-backed responses they can trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-lead">You stay in control. We do the heavy lifting.</p>
+      <div class="how-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Send the form & your docs</h3>
+          <p>Forward the questionnaire (Excel, PDF, or portal link) plus any policies, past answers, or security notes you have. Messy is fine.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We draft review-ready answers</h3>
+          <p>Our AI drafts each answer from your actual documents, links the evidence, and flags anything that needs your input. A human reviews it before you see it.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>You review & send</h3>
+          <p>You get a complete, review-ready response in 24–48 hours. Approve it, tweak anything you like, and send it to your customer with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Built for the moment a deal is on the line</h2>
+      <p class="section-lead">The fast, safe alternative to "we'll figure it out."</p>
+      <div class="compare">
+        <div class="card no">
+          <h3>Without Attestful</h3>
+          <ul>
+            <li>Founder spends a weekend copy-pasting old answers</li>
+            <li>Answers are inconsistent, missing evidence</li>
+            <li>Customer comes back with 30 follow-up questions</li>
+            <li>Deal slips a week (or dies in procurement)</li>
+          </ul>
+        </div>
+        <div class="card yes">
+          <h3>With Attestful</h3>
+          <ul>
+            <li>Send the form over, get it back review-ready in 24h</li>
+            <li>Every answer tied to your real policies and evidence</li>
+            <li>Confidence flags catch gaps before your customer does</li>
+            <li>You unblock the deal and get back to building</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2 class="section-title">Simple pricing. No $10k contracts.</h2>
+      <p class="section-lead">Start with the one form blocking you right now. Scale when you're ready.</p>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Questionnaire Sprint</h3>
+          <div class="for">For the form that's blocking a deal <em>right now</em>.</div>
+          <div class="price">$750 <span>/ questionnaire</span></div>
+          <ul>
+            <li>1 questionnaire, 24–48h turnaround</li>
+            <li>Review-ready answers + evidence links</li>
+            <li>Confidence flags & gap notes</li>
+            <li>One round of revisions included</li>
+            <li><strong>Review-ready or you don't pay</strong></li>
+          </ul>
+          <a class="btn btn-secondary" href="mailto:hello@attestful.com?subject=Questionnaire%20Sprint&body=Hi%2C%20I%20need%20a%20security%20questionnaire%20turned%20around.%0A%0ACompany%3A%20%0ADeadline%3A%20%0AFormat%3A%20">Start a sprint</a>
+        </div>
+        <div class="price-card featured">
+          <div class="pill">MOST POPULAR</div>
+          <h3>Attestful Starter</h3>
+          <div class="for">For teams that get questionnaires regularly.</div>
+          <div class="price">$499 <span>/ month</span></div>
+          <ul>
+            <li>2 questionnaires per month</li>
+            <li>Hosted trust-center page (shareable link)</li>
+            <li>Reusable knowledge base & evidence vault</li>
+            <li>24h turnaround on each form</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-primary" href="mailto:hello@attestful.com?subject=Attestful%20Starter&body=Hi%2C%20I%27d%20like%20to%20get%20started%20with%20Attestful%20Starter.%0A%0ACompany%3A%20%0AQuestionnaires%20per%20month%3A%20">Get started</a>
+        </div>
+        <div class="price-card">
+          <h3>Attestful Pro</h3>
+          <div class="for">For growing teams selling into enterprise.</div>
+          <div class="price">$1,200 <span>/ month</span></div>
+          <ul>
+            <li>Unlimited questionnaires</li>
+            <li>3 team members + approval workflow</li>
+            <li>Custom knowledge base & gap alerts</li>
+            <li>Trust center + NDA-gated sharing</li>
+            <li>Dedicated onboarding</li>
+          </ul>
+          <a class="btn btn-secondary" href="mailto:hello@attestful.com?subject=Attestful%20Pro&body=Hi%2C%20I%27d%20like%20to%20learn%20about%20Attestful%20Pro.%0A%0ACompany%3A%20%0ATeam%20size%3A%20">Talk to us</a>
+        </div>
+      </div>
+      <div class="guarantee"><strong>The no-risk guarantee:</strong> For Questionnaire Sprints, if the response isn't review-ready, you don't pay. Simple.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap faq">
+      <h2 class="section-title">Questions</h2>
+      <div class="faq-item">
+        <h3>What kinds of questionnaires do you handle?</h3>
+        <p>SOC 2, ISO 27001, GDPR, HIPAA-style, SIG-lite, and custom vendor security forms — Excel, Word, PDF, or web portals. If a buyer sent it, we can handle it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is our data safe?</h3>
+        <p>You approve every answer before anything is sent to your customer. We never submit responses on your behalf. Your documents are used only to answer your questionnaires and are not shared.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if we don't have policies written yet?</h3>
+        <p>That's common. We draft answers based on what you do have, flag the gaps, and can provide starter policy templates so you can close them fast.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is this different from Vanta/Drata/Conveyor?</h3>
+        <p>Those are full GRC platforms built (and priced) for larger teams. Attestful is the fast, done-with-you service for small teams that just need the questionnaire handled accurately — today.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How fast can you start?</h3>
+        <p>Today. Send the questionnaire and your docs, and we'll confirm turnaround within an hour.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="book">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Got a questionnaire sitting in your inbox?</h2>
+        <p>Send it over and get a review-ready response in 24 hours. Unblock the deal, skip the $10k tool, and get back to building.</p>
+        <a class="btn btn-primary" href="mailto:hello@attestful.com?subject=Security%20Questionnaire%20Sprint&body=Hi%2C%20I%20have%20a%20security%20questionnaire%20I%20need%20help%20with.%0A%0ACompany%3A%20%0ADeal%20size%20%2F%20urgency%3A%20%0AQuestionnaire%20format%20(Excel%2FPDF%2Fportal)%3A%20%0ALink%20to%20docs%20(optional)%3A%20%0A%0AThanks">Send my questionnaire</a>
+        <p style="margin-top:16px; font-size:0.95rem; color:#cdd8f5;">Or email <strong>hello@attestful.com</strong> — we'll reply within the hour.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div><strong>Attestful</strong> — Security questionnaires, handled. · Los Angeles, CA</div>
+      <div>© 2026 Attestful. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
